@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shop.App.CategoriesPage"
+             NavigationPage.HasNavigationBar="False">
+
+    <ScrollView BackgroundColor="#F0F2F5">
+        <VerticalStackLayout Padding="20" Spacing="20">
+            
+            <VerticalStackLayout Spacing="10">
+                <SearchBar x:Name="CategorySearchBar" 
+                           Placeholder="Search category..." 
+                           TextChanged="OnSearchTextChanged" 
+                           BackgroundColor="White" />
+                
+                <Frame Padding="0" HeightRequest="250" BorderColor="#D1D1D1" CornerRadius="10" IsClippedToBounds="True">
+                    <Grid RowDefinitions="Auto, *">
+                        <Grid Grid.Row="0" BackgroundColor="#E9ECEF" Padding="12" ColumnDefinitions="80, *">
+                            <Label Text="ID" FontAttributes="Bold" />
+                            <Label Grid.Column="1" Text="Category Name" FontAttributes="Bold" />
+                        </Grid>
+                        
+                        <CollectionView Grid.Row="1" x:Name="CategoriesCollection" SelectionMode="None">
+                             <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Padding="12" ColumnDefinitions="80, *">
+                                        <Label Text="{Binding Id}" VerticalOptions="Center" />
+                                        <Label Grid.Column="1" Text="{Binding Name}" VerticalOptions="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </Grid>
+                </Frame>
+            </VerticalStackLayout>
+
+            <FlexLayout Direction="Row" Wrap="Wrap" JustifyContent="Center" AlignItems="Start">
+                <Frame WidthRequest="350" BorderColor="#512BD4" Padding="15" Margin="10">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="ADD NEW" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#512BD4"/>
+                        <Entry x:Name="AddNameEntry" Placeholder="Category Name" />
+                        <Button Text="Create" Clicked="OnAddCategoryClicked" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame WidthRequest="350" BorderColor="Orange" Padding="15" Margin="10">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="MODIFY" FontAttributes="Bold" HorizontalOptions="Center" TextColor="Orange"/>
+                        <Entry x:Name="EditIdEntry" Placeholder="CATEGORY ID" Keyboard="Numeric" BackgroundColor="#FFF8E1" HorizontalTextAlignment="Center"/>
+                        <Entry x:Name="EditNameEntry" Placeholder="New Name" />
+                        <Button Text="Update" Clicked="OnUpdateCategoryClicked" BackgroundColor="Orange" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame WidthRequest="350" BorderColor="#C0392B" Padding="15" Margin="10">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="DELETE" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#C0392B"/>
+                        <Entry x:Name="DeleteIdEntry" Placeholder="CATEGORY ID" Keyboard="Numeric" BackgroundColor="#FDEDEC" HorizontalTextAlignment="Center"/>
+                        <Button Text="Delete" Clicked="OnDeleteCategoryClicked" BackgroundColor="#C0392B" />
+                    </VerticalStackLayout>
+                </Frame>
+            </FlexLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

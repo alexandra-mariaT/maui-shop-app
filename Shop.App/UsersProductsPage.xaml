@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:entities="clr-namespace:Shop.Data.Entities;assembly=Shop.Data"
+             x:Class="Shop.App.UsersProductsPage">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Padding="15" RowSpacing="10">
+        
+        <SearchBar x:Name="ProductSearchBar" 
+                   Placeholder="Search by name..." 
+                   TextChanged="OnFilterChanged" 
+                   Grid.Row="0"/>
+        
+        <Picker x:Name="CategoryPicker" 
+                ItemDisplayBinding="{Binding Name}"
+                SelectedIndexChanged="OnFilterChanged"
+                Grid.Row="1"/>
+
+        <Grid Grid.Row="2" BackgroundColor="#F0F0F0" Padding="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="80" />
+                <ColumnDefinition Width="100" />
+            </Grid.ColumnDefinitions>
+            <Label Text="Product" FontAttributes="Bold" />
+            <Label Text="Price" Grid.Column="1" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+            <Label Text="Category" Grid.Column="2" FontAttributes="Bold" HorizontalTextAlignment="End"/>
+        </Grid>
+
+        <CollectionView x:Name="ProductsCollection" Grid.Row="3">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="entities:Product">
+                    <Grid Padding="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="80" />
+                            <ColumnDefinition Width="100" />
+                        </Grid.ColumnDefinitions>
+                        
+                        <Label Text="{Binding Name}" VerticalOptions="Center" />
+                        <Label Text="{Binding Price, StringFormat='{0:F2}'}" Grid.Column="1" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding Category.Name, TargetNullValue='N/A'}" Grid.Column="2" HorizontalTextAlignment="End" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="Logout"
+                Clicked="OnLogoutClicked"
+                BackgroundColor="#d9534f"
+                TextColor="White"
+                CornerRadius="10"
+                Margin="0,10,0,0"
+                Grid.Row="4" />
+    </Grid>
+</ContentPage>

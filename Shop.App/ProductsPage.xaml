@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shop.App.ProductsPage"
+             NavigationPage.HasNavigationBar="False">
+
+    <ScrollView BackgroundColor="#F0F2F5">
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Grid ColumnDefinitions="*, 300" ColumnSpacing="15">
+    
+                <SearchBar x:Name="ProductSearchBar" 
+                           Placeholder="Search product..." 
+                           TextChanged="OnFiltersChanged" 
+                           BackgroundColor="White" />
+                
+                <Picker Grid.Column="1" 
+                        x:Name="CategoryFilterPicker" 
+                        ItemDisplayBinding="{Binding Name}" 
+                        SelectedIndexChanged="OnFiltersChanged" 
+                        BackgroundColor="White" />
+            </Grid>
+
+            <Frame Padding="0" HeightRequest="250" BorderColor="#D1D1D1" CornerRadius="10" IsClippedToBounds="True">
+                <Grid RowDefinitions="Auto, *">
+                    <Grid Grid.Row="0" BackgroundColor="#E9ECEF" Padding="10" ColumnDefinitions="50, *, 100, 80, 150">
+                        <Label Text="ID" FontAttributes="Bold" />
+                        <Label Grid.Column="1" Text="Product Name" FontAttributes="Bold" />
+                        <Label Grid.Column="2" Text="Price" FontAttributes="Bold" />
+                        <Label Grid.Column="3" Text="Stock" FontAttributes="Bold" />
+                        <Label Grid.Column="4" Text="Category" FontAttributes="Bold" />
+                    </Grid>
+                    <CollectionView Grid.Row="1" x:Name="ProductsCollection" SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Padding="10" ColumnDefinitions="50, *, 100, 80, 150">
+                                    <Label Text="{Binding Id}" VerticalOptions="Center" />
+                                    <Label Grid.Column="1" Text="{Binding Name}" VerticalOptions="Center" />
+                                    <Label Grid.Column="2" Text="{Binding Price, StringFormat='{0:N2}'}" VerticalOptions="Center" />
+                                    <Label Grid.Column="3" Text="{Binding Stock}" VerticalOptions="Center" />
+                                    <Label Grid.Column="4" Text="{Binding Category.Name}" VerticalOptions="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Grid>
+            </Frame>
+
+            <FlexLayout Direction="Row" Wrap="Wrap" JustifyContent="SpaceBetween">
+                
+                <Frame WidthRequest="380" BorderColor="#512BD4" Padding="15" BackgroundColor="White">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="ADD PRODUCT" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#512BD4"/>
+                        <Entry x:Name="AddNameEntry" Placeholder="Name" />
+                        <Entry x:Name="AddPriceEntry" Placeholder="Price" Keyboard="Numeric" />
+                        <Entry x:Name="AddStockEntry" Placeholder="Stock" Keyboard="Numeric" />
+                        <Picker x:Name="AddCategoryPicker" Title="Select Category" ItemDisplayBinding="{Binding Name}" />
+                        <Button Text="Create" Clicked="OnAddProductClicked" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame WidthRequest="380" BorderColor="Orange" Padding="15" BackgroundColor="White">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="MODIFY PRODUCT" FontAttributes="Bold" HorizontalOptions="Center" TextColor="Orange"/>
+                        <Entry x:Name="EditIdEntry" Placeholder="ID" Keyboard="Numeric" />
+                        <Entry x:Name="EditNameEntry" Placeholder="New name" />
+                        <Entry x:Name="EditPriceEntry" Placeholder="New price" Keyboard="Numeric" />
+                        <Entry x:Name="EditStockEntry" Placeholder="New stock" Keyboard="Numeric" />
+                        <Picker x:Name="EditCategoryPicker" Title="New category" ItemDisplayBinding="{Binding Name}" />
+                        <Button Text="Save" Clicked="OnUpdateProductClicked" BackgroundColor="Orange" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame WidthRequest="380" BorderColor="#C0392B" Padding="15" BackgroundColor="White">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="DELETE PRODUCT" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#C0392B"/>
+                        <Entry x:Name="DeleteIdEntry" Placeholder="ID" Keyboard="Numeric" />
+                        <Button Text="Delete" Clicked="OnDeleteProductClicked" BackgroundColor="#C0392B" Margin="0,50,0,0"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+            </FlexLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

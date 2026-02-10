@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shop.App.UsersPage"
+             NavigationPage.HasNavigationBar="False">
+
+    <ScrollView BackgroundColor="#F5F5F5">
+        <VerticalStackLayout Padding="15" Spacing="15">
+
+            <VerticalStackLayout Spacing="5">
+                <SearchBar x:Name="UserSearchBar" 
+                           Placeholder="Search user..." 
+                           TextChanged="OnSearchTextChanged"
+                           HeightRequest="45"
+                           BackgroundColor="White"/>
+                
+                <Frame Padding="0" HeightRequest="180" BorderColor="#DDD" IsClippedToBounds="True" CornerRadius="8">
+                    <Grid RowDefinitions="Auto, *">
+                        <Grid Grid.Row="0" BackgroundColor="#ECEFF1" Padding="8" ColumnDefinitions="40, *, *, 80, 70">
+                            <Label Text="ID" FontAttributes="Bold" FontSize="12"/>
+                            <Label Grid.Column="1" Text="Username" FontAttributes="Bold" FontSize="12"/>
+                            <Label Grid.Column="2" Text="Full Name" FontAttributes="Bold" FontSize="12"/>
+                            <Label Grid.Column="3" Text="Role" FontAttributes="Bold" FontSize="12"/>
+                            <Label Grid.Column="4" Text="Status" FontAttributes="Bold" HorizontalOptions="Center" FontSize="12"/>
+                        </Grid>
+                        
+                        <CollectionView Grid.Row="1" x:Name="UsersCollection" SelectionMode="None">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Padding="8" ColumnDefinitions="40, *, *, 80, 70">
+                                        <Label Text="{Binding Id}" VerticalOptions="Center" FontSize="12"/>
+                                        <Label Grid.Column="1" Text="{Binding Username}" VerticalOptions="Center" FontSize="12"/>
+                                        <Label Grid.Column="2" Text="{Binding FullName}" VerticalOptions="Center" FontSize="12"/>
+                                        <Label Grid.Column="3" Text="{Binding Role}" VerticalOptions="Center" FontSize="12"/>
+                                        <CheckBox Grid.Column="4" IsChecked="{Binding IsActive}" IsEnabled="False" Scale="0.8" HorizontalOptions="Center"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </Grid>
+                </Frame>
+            </VerticalStackLayout>
+
+            <FlexLayout Direction="Row" Wrap="Wrap" JustifyContent="Center" AlignItems="Start">
+                
+                <Frame WidthRequest="280" BorderColor="#512BD4" Padding="12" Margin="5" BackgroundColor="White">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="ADD USER" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#512BD4"/>
+                        <Entry x:Name="AddFullEntry" Placeholder="Full Name" FontSize="12"/>
+                        <Entry x:Name="AddUserEntry" Placeholder="Username" FontSize="12"/>
+                        <Entry x:Name="AddPassEntry" Placeholder="Password" IsPassword="True" FontSize="12"/>
+                        <Picker x:Name="AddRolePicker" Title="Select Role" FontSize="12">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}"><x:String>User</x:String><x:String>Admin</x:String></x:Array>
+                            </Picker.ItemsSource>
+                            <Picker.SelectedIndex>0</Picker.SelectedIndex>
+                        </Picker>
+                        <Button Text="Create" Clicked="OnAddUserClicked" HeightRequest="35" Padding="0"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame WidthRequest="280" BorderColor="Orange" Padding="12" Margin="5" BackgroundColor="White">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="UPDATE DATA" FontAttributes="Bold" HorizontalOptions="Center" TextColor="Orange"/>
+                        <Entry x:Name="EditIdEntry" Placeholder="ID" Keyboard="Numeric" BackgroundColor="#FFF8E1" HorizontalTextAlignment="Center" FontSize="12"/>
+                        <Entry x:Name="EditUserEntry" Placeholder="New username" FontSize="12"/>
+                        <Entry x:Name="EditFullEntry" Placeholder="New full name" FontSize="12"/>
+                        <Picker x:Name="EditRolePicker" Title="New role" FontSize="12">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}"><x:String>User</x:String><x:String>Admin</x:String></x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+                        <Button Text="Update" Clicked="OnUpdateUserClicked" BackgroundColor="Orange" HeightRequest="35" Padding="0"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame WidthRequest="280" BorderColor="#757575" Padding="12" Margin="5" BackgroundColor="White">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="PASSWORD" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#757575"/>
+                        <Entry x:Name="PassIdEntry" Placeholder="ID" Keyboard="Numeric" BackgroundColor="#F5F5F5" HorizontalTextAlignment="Center" FontSize="12"/>
+                        <Entry x:Name="NewPassEntry" Placeholder="New password" IsPassword="True" FontSize="12"/>
+                        <Button Text="Reset password" Clicked="OnResetPasswordClicked" BackgroundColor="#757575" HeightRequest="35" Padding="0"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame WidthRequest="280" BorderColor="Firebrick" Padding="12" Margin="5" BackgroundColor="White">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="ADMIN STATUS" FontAttributes="Bold" HorizontalOptions="Center" TextColor="Firebrick"/>
+                        <Entry x:Name="StatusIdEntry" Placeholder="ID" Keyboard="Numeric" BackgroundColor="#FFEBEE" HorizontalTextAlignment="Center" FontSize="12"/>
+                        <Button Text="Change status" Clicked="OnToggleStatusClicked" BackgroundColor="Black" HeightRequest="35" Padding="0"/>
+                        <BoxView HeightRequest="1" Color="#EEE" Margin="0,2" />
+                        <Button Text="Delete user" Clicked="OnDeleteUserClicked" BackgroundColor="Firebrick" HeightRequest="35" Padding="0"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+            </FlexLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

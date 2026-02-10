@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shop.App.MainPage">
+
+    <VerticalStackLayout Padding="20" Spacing="15" VerticalOptions="Center" HorizontalOptions="Fill">
+        
+        <Label Text="Welcome!" 
+               FontSize="24" 
+               HorizontalOptions="Center" 
+               FontAttributes="Bold" />
+
+        <Entry x:Name="UsernameEntry" 
+               Placeholder="User" />
+
+        <Entry x:Name="PasswordEntry" 
+               Placeholder="Password" 
+               IsPassword="True" />
+
+        <Button Text="Log in"
+                Clicked="OnLoginClicked"
+                BackgroundColor="#FF0C6672"
+                TextColor="White" />
+
+    </VerticalStackLayout>
+</ContentPage>

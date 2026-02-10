@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shop.App.AdminPage">
+
+    <VerticalStackLayout Spacing="5" 
+                         Padding="20"  
+                         VerticalOptions="Center"
+                         HorizontalOptions="Fill">
+
+        <Button Text="Manage users" 
+                Clicked="OnManageUsersClicked" 
+                HeightRequest="30"
+                FontSize="18"
+                CornerRadius="10"
+                BackgroundColor="#FF0C6672"
+                TextColor="White"/>
+
+        <Button Text="Manage products" 
+                Clicked="OnManageProductsClicked" 
+                HeightRequest="30"
+                FontSize="18"
+                CornerRadius="10"
+                BackgroundColor="#FF0C6672"
+                TextColor="White"/>
+
+        <Button Text="Manage categories" 
+                Clicked="OnManageCategoriesClicked" 
+                HeightRequest="30"
+                FontSize="18"
+                CornerRadius="10"
+                BackgroundColor="#FF0C6672"
+                TextColor="White"/>
+
+        <Button Text="Logout" 
+                Clicked="OnLogoutClicked" 
+                HeightRequest="30"
+                FontSize="18"
+                CornerRadius="10"
+                BackgroundColor="#FF921616"
+                TextColor="White"
+                Margin="0,25,0,0"/>
+
+    </VerticalStackLayout>
+</ContentPage>
