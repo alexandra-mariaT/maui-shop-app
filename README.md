@@ -1,4 +1,4 @@
-🛒 Shop App 
+# 🛒 Shop App 
 
 A cross-platform e-commerce application built with .NET MAUI and Entity Framework Core.
 
@@ -31,3 +31,4 @@ Proiect3MIP/
 - Shopping Cart: Add products to cart and manage quantities.
 - Wishlist: Save favorite products for later purchase.
 - Cloud Sync: Migration from local SQLite to a cloud SQL Server.
+
